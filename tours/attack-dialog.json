@@ -1,0 +1,65 @@
+{
+  "title": "lancer.tour.attack-dialog.title",
+  "description": "lancer.tour.attack-dialog.description",
+  "canBeResumed": false,
+  "display": true,
+  "steps": [
+    {
+      "id": "accuracy",
+      "selector": "#hudzone #accdiff-hud .accdiff-grid div:nth-child(1)",
+      "title": "lancer.tour.attack-dialog.accuracy.title",
+      "content": "lancer.tour.attack-dialog.accuracy.content"
+    },
+    {
+      "id": "difficulty",
+      "selector": "#hudzone #accdiff-hud .accdiff-grid div:nth-child(2)",
+      "title": "lancer.tour.attack-dialog.difficulty.title",
+      "content": "lancer.tour.attack-dialog.difficulty.content"
+    },
+    {
+      "id": "template",
+      "selector": "#hudzone #accdiff-hud .lancer-header .range-button",
+      "title": "lancer.tour.attack-dialog.template.title",
+      "content": "lancer.tour.attack-dialog.template.content"
+    },
+    {
+      "id": "targeting",
+      "selector": "#hudzone #accdiff-hud div.accdiff-footer",
+      "title": "lancer.tour.attack-dialog.targeting.title",
+      "content": "lancer.tour.attack-dialog.targeting.content"
+    },
+    {
+      "id": "finish",
+      "selector": "#hudzone #accdiff-hud .lancer-hud-buttons",
+      "title": "lancer.tour.attack-dialog.finish.title",
+      "content": "lancer.tour.attack-dialog.finish.content"
+    }
+  ],
+  "suggestedNextTours": [],
+  "localization": {
+    "lancer.tour.attack-dialog": {
+      "title": "Diálogo de Ataque",
+      "description": "Usando o diálogo de ataque do HUD deslizante do LANCER",
+      "accuracy": {
+        "title": "Precisão",
+        "content": "Confirme os bônus de Precisão aqui"
+      },
+      "difficulty": {
+        "title": "Dificuldade",
+        "content": "Confirme quaisquer penalidades de Dificuldade aqui"
+      },
+      "template": {
+        "title": "Colocar um Modelo de Medição",
+        "content": "Se o ataque for um ataque de área (AoE), este botão permitirá colocar um modelo de medição. A roda do mouse gira o modelo e o clique esquerdo confirma o posicionamento. Os alvos serão selecionados automaticamente quando o modelo for posicionado."
+      },
+      "targeting": {
+        "title": "Alvos",
+        "content": "Quaisquer alvos, selecionados manualmente ou automaticamente por meio de um modelo, aparecerão aqui, permitindo aplicar bônus e penalidades individuais conforme necessário."
+      },
+      "finish": {
+        "title": "Finalizando",
+        "content": "Depois de verificar os alvos, bônus e penalidades, confirme ou cancele aqui."
+      }
+    }
+  }
+}

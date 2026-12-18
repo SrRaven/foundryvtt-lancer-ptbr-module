@@ -1,0 +1,300 @@
+{
+  "moduleId": "lancer-ptbr",
+  "version": "1.0.0",
+  "zip": "module.zip",
+  "bytes": 443231,
+  "sha256": "ac17765c16eb718d9faeee08d05682038cb4c5dc9e25366c1ee40707f1ab9d49",
+  "files": 72,
+  "uncompressedBytes": 1570975,
+  "generatedAt": "2026-12-18T18:58:36.878Z",
+  "entries": [
+    {
+      "path": "data/build-summary.json",
+      "bytes": 2905
+    },
+    {
+      "path": "data/journal.mjs",
+      "bytes": 7686
+    },
+    {
+      "path": "data/macros.mjs",
+      "bytes": 12218
+    },
+    {
+      "path": "data/overlay-report.json",
+      "bytes": 1049
+    },
+    {
+      "path": "data/packs.mjs",
+      "bytes": 999150
+    },
+    {
+      "path": "data/template-sources.mjs",
+      "bytes": 136338
+    },
+    {
+      "path": "data/templates.mjs",
+      "bytes": 934
+    },
+    {
+      "path": "data/tours.mjs",
+      "bytes": 14528
+    },
+    {
+      "path": "lang/overlay.mjs",
+      "bytes": 42795
+    },
+    {
+      "path": "lang/pt-BR.json",
+      "bytes": 65848
+    },
+    {
+      "path": "lang/pt-BR.mjs",
+      "bytes": 61161
+    },
+    {
+      "path": "LICENSE",
+      "bytes": 35823
+    },
+    {
+      "path": "module.json",
+      "bytes": 2173
+    },
+    {
+      "path": "packs/core_macros/000007.ldb",
+      "bytes": 10950
+    },
+    {
+      "path": "packs/core_macros/000025.log",
+      "bytes": 0
+    },
+    {
+      "path": "packs/core_macros/CURRENT",
+      "bytes": 16
+    },
+    {
+      "path": "packs/core_macros/LOCK",
+      "bytes": 0
+    },
+    {
+      "path": "packs/core_macros/LOG",
+      "bytes": 145
+    },
+    {
+      "path": "packs/core_macros/LOG.old",
+      "bytes": 145
+    },
+    {
+      "path": "packs/core_macros/MANIFEST-000024",
+      "bytes": 122
+    },
+    {
+      "path": "packs/lancer_info/000007.ldb",
+      "bytes": 6308
+    },
+    {
+      "path": "packs/lancer_info/000025.log",
+      "bytes": 0
+    },
+    {
+      "path": "packs/lancer_info/CURRENT",
+      "bytes": 16
+    },
+    {
+      "path": "packs/lancer_info/LOCK",
+      "bytes": 0
+    },
+    {
+      "path": "packs/lancer_info/LOG",
+      "bytes": 145
+    },
+    {
+      "path": "packs/lancer_info/LOG.old",
+      "bytes": 145
+    },
+    {
+      "path": "packs/lancer_info/MANIFEST-000024",
+      "bytes": 146
+    },
+    {
+      "path": "README.md",
+      "bytes": 8280
+    },
+    {
+      "path": "scripts/module.mjs",
+      "bytes": 20867
+    },
+    {
+      "path": "templates/actor/deployable.hbs",
+      "bytes": 5028
+    },
+    {
+      "path": "templates/actor/mech.hbs",
+      "bytes": 8004
+    },
+    {
+      "path": "templates/actor/npc.hbs",
+      "bytes": 5633
+    },
+    {
+      "path": "templates/actor/pilot.hbs",
+      "bytes": 15739
+    },
+    {
+      "path": "templates/chat/damage-card.hbs",
+      "bytes": 3884
+    },
+    {
+      "path": "templates/chat/scan-card.hbs",
+      "bytes": 5827
+    },
+    {
+      "path": "templates/chat/talent-card.hbs",
+      "bytes": 366
+    },
+    {
+      "path": "templates/chat/tech-attack-card.hbs",
+      "bytes": 2741
+    },
+    {
+      "path": "templates/combat/lancer-initiative-settings-v2.hbs",
+      "bytes": 1320
+    },
+    {
+      "path": "templates/item/bond.hbs",
+      "bytes": 6222
+    },
+    {
+      "path": "templates/item/core_bonus.hbs",
+      "bytes": 1269
+    },
+    {
+      "path": "templates/item/frame.hbs",
+      "bytes": 8099
+    },
+    {
+      "path": "templates/item/license.hbs",
+      "bytes": 1466
+    },
+    {
+      "path": "templates/item/mech_system.hbs",
+      "bytes": 2009
+    },
+    {
+      "path": "templates/item/mech_weapon.hbs",
+      "bytes": 3990
+    },
+    {
+      "path": "templates/item/npc_class.hbs",
+      "bytes": 2944
+    },
+    {
+      "path": "templates/item/npc_feature.hbs",
+      "bytes": 8375
+    },
+    {
+      "path": "templates/item/npc_template.hbs",
+      "bytes": 1169
+    },
+    {
+      "path": "templates/item/organization.hbs",
+      "bytes": 1183
+    },
+    {
+      "path": "templates/item/pilot_armor.hbs",
+      "bytes": 1187
+    },
+    {
+      "path": "templates/item/pilot_gear.hbs",
+      "bytes": 1511
+    },
+    {
+      "path": "templates/item/pilot_weapon.hbs",
+      "bytes": 1906
+    },
+    {
+      "path": "templates/item/reserve.hbs",
+      "bytes": 1290
+    },
+    {
+      "path": "templates/item/skill.hbs",
+      "bytes": 766
+    },
+    {
+      "path": "templates/item/status.hbs",
+      "bytes": 818
+    },
+    {
+      "path": "templates/item/tag.hbs",
+      "bytes": 1140
+    },
+    {
+      "path": "templates/item/talent.hbs",
+      "bytes": 3096
+    },
+    {
+      "path": "templates/item/weapon_mod.hbs",
+      "bytes": 2146
+    },
+    {
+      "path": "templates/journal/scan-entry.hbs",
+      "bytes": 6034
+    },
+    {
+      "path": "templates/lcp/lcp-manager.hbs",
+      "bytes": 7876
+    },
+    {
+      "path": "templates/window/action_editor.hbs",
+      "bytes": 1372
+    },
+    {
+      "path": "templates/window/action_manager.hbs",
+      "bytes": 1992
+    },
+    {
+      "path": "templates/window/bonus.hbs",
+      "bytes": 1823
+    },
+    {
+      "path": "templates/window/counter.hbs",
+      "bytes": 1049
+    },
+    {
+      "path": "templates/window/html_editor.hbs",
+      "bytes": 460
+    },
+    {
+      "path": "templates/window/lancerHelp.hbs",
+      "bytes": 1124
+    },
+    {
+      "path": "templates/window/promptStabilize.hbs",
+      "bytes": 3251
+    },
+    {
+      "path": "templates/window/tag.hbs",
+      "bytes": 635
+    },
+    {
+      "path": "tours/attack-dialog.json",
+      "bytes": 2532
+    },
+    {
+      "path": "tours/combat.json",
+      "bytes": 4030
+    },
+    {
+      "path": "tours/lcp.json",
+      "bytes": 3401
+    },
+    {
+      "path": "tours/npc.json",
+      "bytes": 3519
+    },
+    {
+      "path": "tours/pilot-import.json",
+      "bytes": 2856
+    }
+  ]
+}

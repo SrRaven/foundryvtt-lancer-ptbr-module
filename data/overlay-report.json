@@ -1,0 +1,50 @@
+{
+ "stats": {
+  "added": 779,
+  "phrases": 603,
+  "patterns": 101,
+  "conflicts": 5,
+  "skippedHtml": 6,
+  "skippedShort": 0,
+  "skippedTour": 0,
+  "skipped": 0
+ },
+ "conflicts": [
+  {
+   "en": "PASSIVE",
+   "prev": "PASSIVA",
+   "next": "PASSIVO",
+   "prevKey": "lancer.activation.passive",
+   "key": "lancer.frame-sheet.passive"
+  },
+  {
+   "en": "PASSIVE",
+   "prev": "PASSIVA",
+   "next": "PASSIVO",
+   "prevKey": "lancer.activation.passive",
+   "key": "lancer.item-sheet.passive"
+  },
+  {
+   "en": "TECH",
+   "prev": "TÉC",
+   "next": "TÉCNICA",
+   "prevKey": "lancer.item-sheet.tech-short",
+   "key": "lancer.npc-feature-sheet.tech"
+  },
+  {
+   "en": "FAQ",
+   "prev": "Perguntas Frequentes (FAQ)",
+   "next": "Perguntas Frequentes",
+   "prevKey": "lancer.help.link-faq",
+   "key": "lancer.welcome.faq"
+  },
+  {
+   "en": "Pilot Gear",
+   "prev": "Equipamento de Piloto",
+   "next": "Equipamentos de Piloto",
+   "prevKey": "lancer.document-type.pilot_gear.singular",
+   "key": "lancer.document-type.pilot_gear.plural"
+  }
+ ],
+ "skipped": []
+}

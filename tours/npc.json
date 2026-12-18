@@ -1,0 +1,81 @@
+{
+  "title": "lancer.tour.npc.title",
+  "description": "lancer.tour.npc.description",
+  "canBeResumed": true,
+  "display": true,
+  "restricted": true,
+  "steps": [
+    {
+      "id": "importTheLCP",
+      "selector": "button#lcp-manager-button",
+      "title": "lancer.tour.npc.importTheLCP.title",
+      "content": "lancer.tour.npc.importTheLCP.content",
+      "sidebarTab": "compendium"
+    },
+    {
+      "id": "compendiumItems",
+      "selector": "#sidebar #compendium [data-pack='world.npc-items']",
+      "title": "lancer.tour.npc.compendiumItems.title",
+      "content": "lancer.tour.npc.compendiumItems.content",
+      "sidebarTab": "compendium"
+    },
+    {
+      "id": "addClass",
+      "selector": ".tour-npc .window-content .sheet-body>div.flexcol>div.card.clipped.flexrow>div:nth-child(1)",
+      "title": "lancer.tour.npc.addClass.title",
+      "content": "lancer.tour.npc.addClass.content",
+      "sidebarTab": "compendium"
+    },
+    {
+      "id": "baseFeatures",
+      "selector": ".tour-class div:has([data-path='system.base_features'])",
+      "title": "lancer.tour.npc.baseFeatures.title",
+      "content": "lancer.tour.npc.baseFeatures.content"
+    },
+    {
+      "id": "optionalFeatures",
+      "selector": ".tour-class div:has([data-path='system.optional_features'])",
+      "title": "lancer.tour.npc.optionalFeatures.title",
+      "content": "lancer.tour.npc.optionalFeatures.content"
+    },
+    {
+      "id": "npcTemplates",
+      "selector": ".tour-npc .window-content .sheet-body>div.flexcol>div.card.clipped.flexrow>div:nth-child(2)",
+      "title": "lancer.tour.npc.npcTemplates.title",
+      "content": "lancer.tour.npc.npcTemplates.content"
+    }
+  ],
+  "suggestedNextTours": [
+    "lancer.pilot-import"
+  ],
+  "localization": {
+    "lancer.tour.npc": {
+      "title": "Criando PNJs",
+      "description": "Crie um PNJ depois que os dados de PNJ tiverem sido importados.",
+      "importTheLCP": {
+        "title": "Importe um LCP de PNJ",
+        "content": "Antes de criar PNJs, você precisa importar um LCP com dados de PNJ, como o do <a href=\"https://massif-press.itch.io/corebook-pdf\">Livro Básico.</a> Abra o Gerenciador de Compêndios e importe seus LCPs de PNJ por lá."
+      },
+      "compendiumItems": {
+        "title": "Itens de PNJ",
+        "content": "Os itens para criar PNJs ficam neste pacote de compêndio. Este compêndio ficará vazio até que um lcp com dados de PNJ seja importado."
+      },
+      "addClass": {
+        "title": "Adicionando uma Classe",
+        "content": "Arraste uma Classe de PNJ do compêndio para a ficha do PNJ. Você pode clicar na classe para abrir a ficha e personalizá-la."
+      },
+      "baseFeatures": {
+        "title": "Características Base",
+        "content": "As características base da Classe estão listadas aqui. Elas serão adicionadas automaticamente ao PNJ quando a Classe for adicionada."
+      },
+      "optionalFeatures": {
+        "title": "Características Opcionais",
+        "content": "As Características Opcionais estão listadas aqui. Elas podem ser adicionadas ao PNJ arrastando-as da ficha da Classe para a ficha do PNJ."
+      },
+      "npcTemplates": {
+        "title": "Modelos de PNJ",
+        "content": "Modelos de PNJ podem ser adicionados arrastando-os para a ficha. Todas as características base serão adicionadas, e quaisquer características opcionais desejadas podem ser adicionadas arrastando-as da ficha do Modelo, de forma semelhante às características da Classe."
+      }
+    }
+  }
+}

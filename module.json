@@ -1,0 +1,64 @@
+{
+  "id": "lancer-ptbr",
+  "title": "LANCER pt-BR",
+  "description": "<p>Tradução completa para Português (Brasil) do sistema <strong>LANCER</strong> (Eranziel/foundryvtt-lancer 3.1.3) para Foundry VTT v13.</p><p>Inclui: 1.206 chaves de interface, 38 templates Handlebars traduzidos, 9 pacotes de dados (780 entradas: livro básico 3.1.7 + Long Rim, Wallflower, KTB, OSR, Dustgrave, SSMR, OWS e SOTW), 5 tours (72 strings), 25 macros em 2 pastas e 1 diário com 4 páginas.</p><p>Projeto não oficial, publicado sob a <em>Lancer Third Party License</em>; LANCER é propriedade da Massif Press. Código derivado do sistema original sob GNU GPLv3.</p>",
+  "version": "1.0.0",
+  "compatibility": {
+    "minimum": "13",
+    "verified": "13",
+    "maximum": "13"
+  },
+  "authors": [
+    {
+      "name": "SrRaven (tradução pt-BR)"
+    },
+    {
+      "name": "Eranziel e contribuidores do sistema LANCER"
+    }
+  ],
+  "esmodules": [
+    "scripts/module.mjs"
+  ],
+  "languages": [
+    {
+      "lang": "pt-BR",
+      "name": "Português (Brasil)",
+      "path": "lang/pt-BR.json"
+    }
+  ],
+  "packs": [
+    {
+      "name": "core_macros",
+      "label": "Macros do LANCER (pt-BR)",
+      "path": "packs/core_macros",
+      "type": "Macro",
+      "system": "lancer"
+    },
+    {
+      "name": "lancer_info",
+      "label": "Informações do Sistema LANCER (pt-BR)",
+      "path": "packs/lancer_info",
+      "type": "JournalEntry",
+      "system": "lancer"
+    }
+  ],
+  "relationships": {
+    "systems": [
+      {
+        "id": "lancer",
+        "type": "system",
+        "compatibility": {
+          "minimum": "3.1.3",
+          "verified": "3.1.3"
+        }
+      }
+    ]
+  },
+  "url": "https://github.com/SrRaven/foundryvtt-lancer-ptbr-module",
+  "manifest": "https://github.com/SrRaven/foundryvtt-lancer-ptbr-module/releases/latest/download/module.json",
+  "download": "https://github.com/SrRaven/foundryvtt-lancer-ptbr-module/releases/latest/download/module.zip",
+  "bugs": "https://github.com/SrRaven/foundryvtt-lancer-ptbr-module/issues",
+  "license": "GPL-3.0",
+  "readme": "https://github.com/SrRaven/foundryvtt-lancer-ptbr-module/blob/main/README.md",
+  "flags": {}
+}

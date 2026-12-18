@@ -1,0 +1,142 @@
+{
+  "moduleId": "lancer-ptbr",
+  "moduleVersion": "1.0.0",
+  "i18nLeaves": 1206,
+  "tourFiles": 5,
+  "tourStrings": 72,
+  "templates": 38,
+  "packs": [
+    {
+      "id": "core",
+      "title": "Dados do Livro Básico do Lancer",
+      "version": "3.1.7",
+      "counts": {
+        "coreBonuses": 30,
+        "frames": 29,
+        "weapons": 85,
+        "systems": 124,
+        "mods": 8,
+        "pilotGear": 37,
+        "skills": 22,
+        "talents": 29,
+        "reserves": 35,
+        "tags": 60,
+        "statuses": 15,
+        "environments": 20,
+        "sitreps": 7,
+        "manufacturers": 5
+      }
+    },
+    {
+      "id": "long-rim",
+      "title": "Dados do aro longo do Lancer",
+      "version": "1.2.2",
+      "counts": {
+        "frames": 6,
+        "weapons": 11,
+        "systems": 25,
+        "mods": 2,
+        "talents": 2
+      }
+    },
+    {
+      "id": "wallflower",
+      "title": "Dados do Lancer Wallflower",
+      "version": "2.1.0",
+      "counts": {
+        "frames": 5,
+        "weapons": 6,
+        "systems": 11,
+        "pilotGear": 7,
+        "talents": 1,
+        "reserves": 10
+      }
+    },
+    {
+      "id": "ktb",
+      "title": "Dados KTB do Lancer",
+      "version": "1.2.4",
+      "counts": {
+        "frames": 4,
+        "weapons": 4,
+        "systems": 9,
+        "talents": 2,
+        "bonds": 8,
+        "tags": 1,
+        "statuses": 1
+      }
+    },
+    {
+      "id": "osr",
+      "title": "Dados de chuva da Operação Solstício",
+      "version": "1.2.0",
+      "counts": {
+        "frames": 1,
+        "weapons": 2,
+        "systems": 3,
+        "talents": 2,
+        "reserves": 10,
+        "environments": 2
+      }
+    },
+    {
+      "id": "dustgrave",
+      "title": "LANCER: Dustgrave",
+      "version": "1.4.0",
+      "counts": {
+        "coreBonuses": 1,
+        "frames": 2,
+        "weapons": 7,
+        "systems": 4,
+        "pilotGear": 12,
+        "talents": 3,
+        "reserves": 26,
+        "environments": 4,
+        "npcFeatures": 31,
+        "npcTemplates": 3
+      }
+    },
+    {
+      "id": "ssmr",
+      "title": "O canto da sereia, o remorso de uma montanha",
+      "version": "1.7.0",
+      "counts": {
+        "frames": 1,
+        "weapons": 1,
+        "systems": 4,
+        "pilotGear": 1,
+        "talents": 1,
+        "reserves": 7
+      }
+    },
+    {
+      "id": "ows",
+      "title": "Operação Cicatriz de Inverno",
+      "version": "1.0.0",
+      "counts": {
+        "coreBonuses": 1,
+        "frames": 4,
+        "weapons": 7,
+        "systems": 4,
+        "mods": 1
+      }
+    },
+    {
+      "id": "sotw",
+      "title": "Sombra do Lobo",
+      "version": "1.0.2",
+      "counts": {
+        "frames": 3,
+        "systems": 2,
+        "pilotGear": 4,
+        "bonds": 4,
+        "npcFeatures": 1
+      }
+    }
+  ],
+  "totalEntries": 780,
+  "macros": 25,
+  "macroFolders": 2,
+  "journals": 1,
+  "journalPages": 4
+}

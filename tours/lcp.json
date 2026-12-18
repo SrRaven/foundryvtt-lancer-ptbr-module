@@ -1,0 +1,96 @@
+{
+  "title": "lancer.tour.lcp.title",
+  "description": "lancer.tour.lcp.description",
+  "canBeResumed": true,
+  "display": true,
+  "restricted": true,
+  "steps": [
+    {
+      "id": "compendiumTab",
+      "selector": "nav#sidebar-tabs menu li:has(button[data-tab=compendium])",
+      "title": "lancer.tour.lcp.compendiumTab.title",
+      "content": "lancer.tour.lcp.compendiumTab.content",
+      "sidebarTab": "compendium"
+    },
+    {
+      "id": "compendiumManagerButton",
+      "selector": "button#lcp-manager-button",
+      "title": "lancer.tour.lcp.compendiumManagerButton.title",
+      "content": "lancer.tour.lcp.compendiumManagerButton.content",
+      "sidebarTab": "compendium"
+    },
+    {
+      "id": "lcpTable",
+      "selector": ".lcp-manager .lcp-table #lcp-table",
+      "title": "lancer.tour.lcp.lcpTable.title",
+      "content": "lancer.tour.lcp.lcpTable.content",
+      "inApp": true
+    },
+    {
+      "id": "lcpUpdate",
+      "selector": ".lcp-manager .lcp-table button.lcp-bulk-import",
+      "title": "lancer.tour.lcp.lcpUpdate.title",
+      "content": "lancer.tour.lcp.lcpUpdate.content",
+      "inApp": true
+    },
+    {
+      "id": "lcpFile",
+      "selector": ".lcp-manager .file-select-container .file",
+      "title": "lancer.tour.lcp.lcpFile.title",
+      "content": "lancer.tour.lcp.lcpFile.content",
+      "inApp": true
+    },
+    {
+      "id": "lcpImport",
+      "selector": ".lcp-manager .lcp-details button.lcp-import",
+      "title": "lancer.tour.lcp.lcpImport.title",
+      "content": "lancer.tour.lcp.lcpImport.content",
+      "inApp": true
+    },
+    {
+      "id": "clearData",
+      "selector": ".lcp-manager .lcp-table button.lcp-clear-all",
+      "title": "lancer.tour.lcp.clearData.title",
+      "content": "lancer.tour.lcp.clearData.content",
+      "inApp": true
+    }
+  ],
+  "suggestedNextTours": [
+    "lancer.npc",
+    "lancer.pilot-import"
+  ],
+  "localization": {
+    "lancer.tour.lcp": {
+      "title": "Importando LCPs",
+      "description": "Importe arquivos .lcp para adicionar conteúdo",
+      "compendiumTab": {
+        "title": "Aba de Compêndios",
+        "content": "Os pacotes de conteúdo são importados pela Aba de Compêndios"
+      },
+      "compendiumManagerButton": {
+        "title": "Gerenciador de Compêndios do LANCER",
+        "content": "Gerencie os dados básicos e os LCPs importados. Os dados de PNJ não estão incluídos no sistema e precisam ser adicionados aqui."
+      },
+      "lcpTable": {
+        "title": "Tabela de LCPs",
+        "content": "Você pode selecionar e importar dados oficiais em massa aqui. Quaisquer LCPs instalados manualmente também aparecerão no final da tabela."
+      },
+      "lcpUpdate": {
+        "title": "Importar / Atualizar em Massa",
+        "content": "Clique aqui para instalar ou atualizar todos os LCPs selecionados na tabela."
+      },
+      "lcpFile": {
+        "title": "Seletor de Arquivo",
+        "content": "Selecione um arquivo .lcp aqui."
+      },
+      "lcpImport": {
+        "title": "Importar",
+        "content": "Depois de selecionar um arquivo, importe o conteúdo dele para os compêndios."
+      },
+      "clearData": {
+        "title": "Limpar Dados",
+        "content": "Apaga o conteúdo importado e os dados básicos. Isso NÃO pode ser desfeito; a única forma de restaurar é reconstruir os dados básicos e reimportar os arquivos lcp."
+      }
+    }
+  }
+}
