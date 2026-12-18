@@ -1,4 +1,1 @@
 module.zip
-*.log
-!packs/**/LOG
-!packs/**/LOG.old
