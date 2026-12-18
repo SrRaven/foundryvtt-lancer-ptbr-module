@@ -1,12 +1,12 @@
 {
   "moduleId": "lancer-ptbr",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "zip": "module.zip",
-  "bytes": 443231,
-  "sha256": "ac17765c16eb718d9faeee08d05682038cb4c5dc9e25366c1ee40707f1ab9d49",
+  "bytes": 445717,
+  "sha256": "a81af4a9b550535818d35df04ca3119a002af35ff0e4003723fe97ae4352a26d",
   "files": 72,
-  "uncompressedBytes": 1570975,
-  "generatedAt": "2026-12-18T18:58:36.878Z",
+  "uncompressedBytes": 1579722,
+  "generatedAt": "2026-12-18T21:38:49.165Z",
   "entries": [
     {
       "path": "data/build-summary.json",
@@ -26,7 +26,7 @@
     },
     {
       "path": "data/packs.mjs",
-      "bytes": 999150
+      "bytes": 999168
     },
     {
       "path": "data/template-sources.mjs",
@@ -58,14 +58,14 @@
     },
     {
       "path": "module.json",
-      "bytes": 2173
+      "bytes": 2376
     },
     {
       "path": "packs/core_macros/000007.ldb",
       "bytes": 10950
     },
     {
-      "path": "packs/core_macros/000025.log",
+      "path": "packs/core_macros/000031.log",
       "bytes": 0
     },
     {
@@ -85,7 +85,7 @@
       "bytes": 145
     },
     {
-      "path": "packs/core_macros/MANIFEST-000024",
+      "path": "packs/core_macros/MANIFEST-000030",
       "bytes": 122
     },
     {
@@ -93,7 +93,7 @@
       "bytes": 6308
     },
     {
-      "path": "packs/lancer_info/000025.log",
+      "path": "packs/lancer_info/000031.log",
       "bytes": 0
     },
     {
@@ -113,16 +113,16 @@
       "bytes": 145
     },
     {
-      "path": "packs/lancer_info/MANIFEST-000024",
+      "path": "packs/lancer_info/MANIFEST-000030",
       "bytes": 146
     },
     {
       "path": "README.md",
-      "bytes": 8280
+      "bytes": 10152
     },
     {
       "path": "scripts/module.mjs",
-      "bytes": 20867
+      "bytes": 27521
     },
     {
       "path": "templates/actor/deployable.hbs",

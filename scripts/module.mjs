@@ -9,7 +9,7 @@ import { tourI18n } from "../data/tours.mjs";
 import packs from "../data/packs.mjs";
 
 export const MODULE_ID = "lancer-ptbr";
-export const MODULE_VERSION = "1.0.0";
+export const MODULE_VERSION = "1.0.1";
 export const SYSTEM_ID = "lancer";
 const TEMPLATE_PREFIX = "systems/lancer/templates/";
 
@@ -369,9 +369,13 @@ function registerSettings() {
 /* Descoberta e chamada do importCP do sistema original               */
 /* ------------------------------------------------------------------ */
 
+export function resolveSiteRoot(moduleUrl = import.meta.url) {
+  return new URL("../../../", moduleUrl).href;
+}
+
 export async function discoverImportCP(rootUrl) {
   if (cachedImportCP && !rootUrl) return cachedImportCP;
-  const root = rootUrl || new URL("../../", import.meta.url).href;
+  const root = rootUrl || resolveSiteRoot();
   const systemBase = new URL("systems/lancer/", root).href;
   let entry = "lancer.mjs";
   try {
@@ -466,8 +470,177 @@ async function runImportCP(importer, cp, progress) {
 }
 
 /* ------------------------------------------------------------------ */
-/* Importação dos 9 pacotes de dados traduzidos                        */
+/* Normalização dos compêndios world.* após a importação               */
 /* ------------------------------------------------------------------ */
+
+const WORLD_ITEM_PACK_IDS = ["world.mech-items", "world.pilot-items", "world.npc-items"];
+const WORLD_ACTOR_PACK_ID = "world.player-actors";
+const WORLD_STATUS_PACK_ID = "world.status-items";
+
+export function foldLid(value) {
+  return String(value || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+}
+
+export function expectedStatusLids(packList = packs) {
+  const lids = new Set();
+  for (const entry of packList) {
+    for (const status of entry.cp?.data?.statuses || []) {
+      const lid = status.id || String(status.icon || "").replace("-", "") || String(status.name || "").toLowerCase();
+      if (lid) lids.add(lid);
+    }
+  }
+  return lids;
+}
+
+export function statusLidAliases(packList = packs) {
+  const aliases = new Set();
+  for (const entry of packList) {
+    for (const status of entry.cp?.data?.statuses || []) {
+      const lid = status.id || String(status.icon || "").replace("-", "") || String(status.name || "").toLowerCase();
+      for (const value of [lid, status.id, status.name, String(status.icon || "").replace("-", "")]) {
+        if (value) aliases.add(foldLid(value));
+      }
+    }
+  }
+  return aliases;
+}
+
+function isWorldPack(pack) {
+  return pack?.metadata?.packageType === "world" || pack?.metadata?.package === "world";
+}
+
+function compendiumConfigEntry(pack) {
+  try {
+    return globalThis.game?.settings?.get?.("core", "compendiumConfiguration")?.[pack.collection];
+  } catch {
+    return undefined;
+  }
+}
+
+function syncPackLockCache(pack, locked) {
+  const entry = compendiumConfigEntry(pack);
+  if (entry) entry.locked = locked;
+}
+
+function collectDeployableRefs(value, refs, seen = new Set()) {
+  if (typeof value === "string") {
+    if (value.startsWith("dep_")) refs.add(value);
+    return;
+  }
+  if (!value || typeof value !== "object" || seen.has(value)) return;
+  seen.add(value);
+  if (Array.isArray(value)) {
+    for (const item of value) collectDeployableRefs(item, refs, seen);
+    return;
+  }
+  for (const item of Object.values(value)) collectDeployableRefs(item, refs, seen);
+}
+
+export async function normalizeImportedWorldData() {
+  const game = globalThis.game;
+  const summary = { folders: 0, statusEffects: 0, staleStatuses: 0, staleDeployables: 0 };
+  if (!game?.packs) return summary;
+
+  // O importCP do sistema trava todos os packs ao final. Destravamos apenas os
+  // packs do mundo durante o saneamento e restauramos o estado original depois.
+  const changedLocks = [];
+  for (const pack of game.packs) {
+    if (!isWorldPack(pack) || typeof pack.configure !== "function") continue;
+    const config = compendiumConfigEntry(pack);
+    const wasLocked = typeof config?.locked === "boolean" ? config.locked : Boolean(pack.locked);
+    if (!wasLocked) continue;
+    await pack.configure({ locked: false });
+    syncPackLockCache(pack, false);
+    changedLocks.push(pack);
+  }
+
+  try {
+    for (const pack of game.packs) {
+      if (!isWorldPack(pack)) continue;
+      const i18n = game.i18n;
+      for (const folder of Array.from(pack.folders ?? [])) {
+        const entrytype = folder.flags?.[SYSTEM_ID]?.entrytype ?? folder.getFlag?.(SYSTEM_ID, "entrytype");
+        if (!entrytype) continue;
+        const key = `TYPES.${pack.metadata.type}.${entrytype}`;
+        const localized = i18n?.localize?.(key);
+        if (!localized || localized === key || localized === folder.name) continue;
+        await folder.update({ name: localized });
+        summary.folders++;
+      }
+    }
+
+    const statusPack = game.packs.get?.(WORLD_STATUS_PACK_ID);
+    if (statusPack?.getDocuments) {
+      const expected = expectedStatusLids();
+      const expectedAliases = statusLidAliases();
+      const staleStatusIds = [];
+      for (const doc of await statusPack.getDocuments()) {
+        if (doc.type !== "status") continue;
+        const staleEffects = [];
+        const seenEffectNames = new Set();
+        for (const effect of Array.from(doc.effects ?? [])) {
+          if (!effect?.id) continue;
+          if (effect.name && doc.name && effect.name !== doc.name) {
+            staleEffects.push(effect.id);
+            continue;
+          }
+          const key = effect.name || effect.id;
+          if (seenEffectNames.has(key)) staleEffects.push(effect.id);
+          else seenEffectNames.add(key);
+        }
+        if (staleEffects.length && doc.deleteEmbeddedDocuments) {
+          await doc.deleteEmbeddedDocuments("ActiveEffect", staleEffects);
+          summary.statusEffects += staleEffects.length;
+        }
+        const lid = doc.system?.lid;
+        if (lid && !expected.has(lid) && expectedAliases.has(foldLid(lid))) {
+          staleStatusIds.push(doc.id);
+        }
+      }
+      if (staleStatusIds.length) {
+        const statusClass = statusPack.documentClass;
+        if (statusClass?.deleteDocuments) await statusClass.deleteDocuments(staleStatusIds, { pack: statusPack.collection });
+        else for (const id of staleStatusIds) await statusPack.getDocument?.(id)?.delete?.();
+        summary.staleStatuses += staleStatusIds.length;
+      }
+    }
+
+    const actorPack = game.packs.get?.(WORLD_ACTOR_PACK_ID);
+    if (actorPack?.getDocuments) {
+      const referenced = new Set();
+      for (const id of WORLD_ITEM_PACK_IDS) {
+        const itemPack = game.packs.get?.(id);
+        if (!itemPack?.getDocuments) continue;
+        for (const doc of await itemPack.getDocuments()) {
+          collectDeployableRefs(doc.system, referenced);
+        }
+      }
+      if (referenced.size > 0) {
+        const actors = await actorPack.getDocuments();
+        const staleActorIds = actors
+          .filter(actor => actor.type === "deployable" && typeof actor.system?.lid === "string" && actor.system.lid.startsWith("dep_") && !referenced.has(actor.system.lid))
+          .map(actor => actor.id);
+        if (staleActorIds.length) {
+          const actorClass = actorPack.documentClass;
+          if (actorClass?.deleteDocuments) await actorClass.deleteDocuments(staleActorIds, { pack: actorPack.collection });
+          else for (const id of staleActorIds) await actorPack.getDocument?.(id)?.delete?.();
+          summary.staleDeployables += staleActorIds.length;
+        }
+      }
+    }
+
+    return summary;
+  } finally {
+    for (const pack of changedLocks) {
+      try {
+        await pack.configure({ locked: true });
+        syncPackLockCache(pack, true);
+      } catch (err) {
+        console.warn(`${MODULE_ID} | não foi possível travar novamente ${pack.collection}.`, err);
+      }
+    }
+  }
+}
 
 export async function ensurePacksInstalled(options = {}) {
   if (!options.test && !globalThis.game?.user?.isGM) return false;
@@ -512,6 +685,7 @@ export async function ensurePacksInstalled(options = {}) {
       notification?.update?.({ pct: (index + 1) / packs.length });
     }
     if (!coreVersion) throw new Error("manifesto do pacote core sem versão");
+    const cleanup = await normalizeImportedWorldData();
     await settings.set(SYSTEM_ID, "installedLCPs", { index: lcpIndex });
     await settings.set(SYSTEM_ID, "coreDataVersion", coreVersion);
     await settings.set(MODULE_ID, "installedVersion", MODULE_VERSION);
@@ -522,6 +696,7 @@ export async function ensurePacksInstalled(options = {}) {
       coreDataVersion: coreVersion,
       packs: packs.length,
       entries: totalEntries,
+      cleanup,
     });
     if (forceSetting || options.force) await settings.set(MODULE_ID, "forceReimport", false);
     notification?.update?.({ pct: 1 });

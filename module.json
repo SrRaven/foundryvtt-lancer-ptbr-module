@@ -1,8 +1,8 @@
 {
   "id": "lancer-ptbr",
   "title": "LANCER pt-BR",
-  "description": "<p>Tradução completa para Português (Brasil) do sistema <strong>LANCER</strong> (Eranziel/foundryvtt-lancer 3.1.3) para Foundry VTT v13.</p><p>Inclui: 1.206 chaves de interface, 38 templates Handlebars traduzidos, 9 pacotes de dados (780 entradas: livro básico 3.1.7 + Long Rim, Wallflower, KTB, OSR, Dustgrave, SSMR, OWS e SOTW), 5 tours (72 strings), 25 macros em 2 pastas e 1 diário com 4 páginas.</p><p>Projeto não oficial, publicado sob a <em>Lancer Third Party License</em>; LANCER é propriedade da Massif Press. Código derivado do sistema original sob GNU GPLv3.</p>",
-  "version": "1.0.0",
+  "description": "<p>Tradução completa para Português (Brasil) do sistema <strong>LANCER</strong> (Eranziel/foundryvtt-lancer 3.1.3) para Foundry VTT v13.</p><p>Inclui: 1.206 chaves de interface, 38 templates Handlebars traduzidos, 9 pacotes de dados (780 entradas: livro básico 3.1.7 + Long Rim, Wallflower, KTB, OSR, Dustgrave, SSMR, OWS e SOTW), 5 tours (72 strings), 25 macros em 2 pastas e 1 diário com 4 páginas.</p><p>Na 1.0.1: descoberta do importCP corrigida (raiz do Foundry) e saneamento pós-importação de pastas, efeitos embutidos de status, atores implantáveis obsoletos e KTB Intangible com id estável.</p><p>Projeto não oficial, publicado sob a <em>Lancer Third Party License</em>; LANCER é propriedade da Massif Press. Código derivado do sistema original sob GNU GPLv3.</p>",
+  "version": "1.0.1",
   "compatibility": {
     "minimum": "13",
     "verified": "13",
